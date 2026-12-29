@@ -20,6 +20,7 @@ namespace SteamXR_Melon
             PluginImporter.LoadPlugin(OpenVRMagic.XRSDKOpenVR);
             var settings = ScriptableObject.CreateInstance<OpenVRSettings>();
             settings.StereoRenderingMode = OpenVRSettings.StereoRenderingModes.MultiPass;
+            //settings.
             settings.MirrorView = OpenVRSettings.MirrorViewModes.None;
             settings.InitializationType = OpenVRSettings.InitializationTypes.Scene;
             OpenVREvents.Initialize();
@@ -30,6 +31,12 @@ namespace SteamXR_Melon
             //we need to trigger a rescan via accessing the subsystems first
             List<XRDisplaySubsystem> displays = new();
             SubsystemManager.GetSubsystems(displays);
+            //todo ivnestigate
+            //SubsystemManager.GetInstances(displays);
+            //foreach (var item in displays)
+            //{
+            //    item.singlePassRenderingDisabled = true;
+            //}
 
             //ref https://docs.unity3d.com/Manual/xrsdk-runtime-discovery.html
 

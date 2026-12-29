@@ -215,7 +215,7 @@ namespace Unity.XR.OpenVR
 
         public void Awake()
         {
-            MelonLogger.Msg("OpenVRSettings were awoken");
+            MelonLogger.Msg("[HPVR] OpenVRSettings were awoken");
             s_Settings = this;
         }
 #endif
