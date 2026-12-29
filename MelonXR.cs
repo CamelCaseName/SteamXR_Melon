@@ -18,6 +18,7 @@ namespace SteamXR_Melon
         {
             //load the plugin
             PluginImporter.LoadPlugin(OpenVRMagic.XRSDKOpenVR);
+            
             var settings = ScriptableObject.CreateInstance<OpenVRSettings>();
             settings.StereoRenderingMode = OpenVRSettings.StereoRenderingModes.MultiPass;
             //settings.
@@ -35,7 +36,7 @@ namespace SteamXR_Melon
             //SubsystemManager.GetInstances(displays);
             //foreach (var item in displays)
             //{
-            //    item.singlePassRenderingDisabled = true;
+            //    item.singlePassRenderingDisabled = false;
             //}
 
             //ref https://docs.unity3d.com/Manual/xrsdk-runtime-discovery.html
@@ -57,6 +58,7 @@ namespace SteamXR_Melon
                     //MelonLogger.Msg("casting instance");
                     xrDisplay = inst.Cast<XRDisplaySubsystem>();
                     MelonLogger.Msg("Starting openvr subsystem instance");
+                    //xrDisplay.singlePassRenderingDisabled = false;
                     xrDisplay.Start();
                 }
                 //could also be OpenXR
